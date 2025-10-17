@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToDo-App</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      .todo-heading {
+        font-size: 3rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #ffffff, #eaeaea);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        margin-top: 20px;
+      }
+      .header {
+        background: linear-gradient(#1815d0, #0e19aca8);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container-fluid">
+        <div class="d-flex align-items-center justify-content-center">
+          <img
+            src="https://static.vecteezy.com/system/resources/previews/021/507/464/non_2x/check-list-on-paper-background-with-marked-bullets-free-png.png"
+            width="60px"
+            height="60px"
+            alt="todo-logo"
+          />
+          <h1 class="m-0 py-4 todo-heading">ToDo App</h1>
+        </div>
+      </div>
+    </header>
+    <hr class="m-0 p-0" />
+    <div class="container mt-5">
+      <div class="row">
+        <div class="col-12">
+          <form action="/ToDo" method="post">
+            <table>
+              <tr class="">
+                <td>ToDo :-</td>
+                <td>
+                  <input type="text" name="todo" placeholder="Enter Task..." />
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" class="pt-4">
+                  <button type="submit" class="btn btn-primary">
+                    Add Task
+                  </button>
+                </td>
+              </tr>
+            </table>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

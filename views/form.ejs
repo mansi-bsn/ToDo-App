@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      .bg-fav {
+        background-color: rgba(113, 141, 255, 0.234);
+        border: 3px double black;
+      }
+      .completed {
+        text-decoration: line-through 4px white;
+      }
+      .header {
+        background: linear-gradient(#1815d0, #0e19aca8);
+      }
+      .taskName{
+        font-weight: 700;
+        font-size: larger;
+      }
+      .todo-heading {
+        font-size: 3rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #ffffff, #eaeaea);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- header -->
+    <header class="header">
+      <div class="container-fluid">
+        <div class="d-flex align-items-center justify-content-center">
+          <img src="https://static.vecteezy.com/system/resources/previews/021/507/464/non_2x/check-list-on-paper-background-with-marked-bullets-free-png.png" width="60px" height="60px" alt="todo-logo">
+          <h1 class="m-0 py-4 todo-heading">ToDo App</h1>
+        </div>
+      </div>
+    </header>
+    <hr class="m-0 p-0" />
+    <!-- todo list  -->
+    <div class="container my-4">
+      <div class="row">
+        <div class="col-10 mx-auto">
+          <div class="d-flex justify-content-between">
+            <div class="">
+              <a
+                href="/?filter=all"
+                class="btn btn-sm <%= filter === 'all' ? 'btn-secondary' : 'btn-outline-secondary' %>"
+                >All</a
+              >
+              <a
+                href="/?filter=pending"
+                class="btn btn-sm <%= filter === 'pending' ? 'btn-warning' : 'btn-outline-warning' %>"
+                >Pending</a
+              >
+              <a
+                href="/?filter=completed"
+                class="btn btn-sm <%= filter === 'completed' ? 'btn-success' : 'btn-outline-success' %>"
+                >Completed</a
+              >
+            </div>
+            <a href="/ToDo" class="btn btn-primary">Add Task</a>
+          </div>
+          <hr />
+          <% if (todos.length === 0) { %>
+          <p>List is empty.</p>
+          <% } else { %>
+          <ul class="list-unstyled">
+            <% for (todo of todos) { %>
+            <li
+              class="p-3 m-2 bg-fav rounded shadow d-flex align-items-center justify-content-between"
+            >
+              <div class="d-flex align-items-center">
+                <form
+                  action="/toggleStatus/<%= todo.id %>"
+                  method="post"
+                  class="d-inline"
+                >
+                  <input type="checkbox" class="form-check-input me-3"
+                  onchange="this.form.submit()" <%= todo.status ? 'checked' : ''
+                  %>>
+                </form>
+                <span class="taskName <%= todo.status ? 'completed' : '' %>">
+                  <%= todo.task %>
+                </span>
+              </div>
+              <div>
+                <a
+                  href="/editTask/<%= todo.id %>"
+                  class="btn btn-warning btn-sm"
+                  >Edit</a
+                >
+                <a
+                  href="/deleteTask/<%= todo.id %>"
+                  class="btn btn-danger btn-sm"
+                  >Delete</a
+                >
+              </div>
+            </li>
+            <% } %>
+          </ul>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
